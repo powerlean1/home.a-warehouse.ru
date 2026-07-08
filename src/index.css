@@ -1,0 +1,499 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-muted: #f0f0f0;
+  --color-surface-nav: #f7f7f7;
+  --color-primary: #3a77a2;
+  --color-primary-hover: #2f6285;
+  --color-accent: #8b5cf6;
+  --color-accent-dark: #2c2c2c;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-text: #000000;
+  --color-text-muted: rgba(0, 0, 0, 0.6);
+  --color-text-subtle: rgba(0, 0, 0, 0.4);
+  --color-text-legal: rgba(44, 44, 44, 0.6);
+  --color-text-link: rgba(44, 44, 44, 0.5);
+  --color-border: #ededed;
+  --color-border-soft: #f6f6f6;
+
+  --animate-slide-in-right: slide-in-right 0.25s ease-out;
+  --animate-slide-up: slide-up 0.3s ease-out;
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-scale-in: scale-in 0.2s ease-out;
+  --animate-shake: shake 0.7s ease-in-out infinite;
+
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0) rotate(0deg);
+    }
+    25% {
+      transform: translateX(-0.75px) rotate(-0.25deg);
+    }
+    50% {
+      transform: translateX(0.75px) rotate(0.25deg);
+    }
+    75% {
+      transform: translateX(-0.5px) rotate(-0.15deg);
+    }
+  }
+}
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  height: -webkit-fill-available;
+}
+
+html,
+body,
+#root {
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family:
+    'Montserrat',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+}
+
+.pt-safe {
+  padding-top: var(--safe-top);
+}
+
+.pb-safe {
+  padding-bottom: var(--safe-bottom);
+}
+
+.pl-safe {
+  padding-left: var(--safe-left);
+}
+
+.pr-safe {
+  padding-right: var(--safe-right);
+}
+
+.toolbar-icon-active {
+  filter: brightness(0) saturate(100%) invert(42%) sepia(0%) saturate(0%) hue-rotate(180deg)
+    brightness(95%) contrast(90%);
+}
+
+/* Mobile layout: horizontal padding with safe-area insets (notch / home indicator) */
+.px-page {
+  padding-left: max(1.375rem, var(--safe-left));
+  padding-right: max(1.375rem, var(--safe-right));
+}
+
+/* Internal card padding — scales on 320–448px */
+.px-card {
+  padding-left: clamp(1rem, 5vw, 1.375rem);
+  padding-right: clamp(1rem, 5vw, 1.375rem);
+}
+
+.p-card {
+  padding: clamp(1rem, 5vw, 1.375rem);
+}
+
+/* Page vertical rhythm (home screen) */
+.pt-page-top {
+  padding-top: clamp(1.75rem, 10vw, 2.75rem);
+}
+
+.mt-section-lg {
+  margin-top: clamp(1.5rem, 9vw, 2.5rem);
+}
+
+.mt-section-xl {
+  margin-top: clamp(2.5rem, 17vw, 5rem);
+}
+
+/* Bottom padding reserves space for fixed toolbars / action bars */
+.pb-page-toolbar {
+  padding-bottom: calc(clamp(4.5rem, 20vw, 5.5rem) + var(--safe-bottom));
+}
+
+.pb-page-actions {
+  padding-bottom: calc(clamp(6.5rem, 28vw, 7.5rem) + var(--safe-bottom));
+}
+
+.pb-page-duplicates {
+  padding-bottom: calc(clamp(10rem, 42vw, 11.75rem) + var(--safe-bottom));
+}
+
+.pb-page-form {
+  padding-bottom: calc(clamp(8.5rem, 38vw, 11.25rem) + var(--safe-bottom));
+}
+
+.pb-page-export {
+  padding-bottom: calc(clamp(11rem, 48vw, 13.75rem) + var(--safe-bottom));
+}
+
+/* Action cards on home grid */
+.action-card {
+  display: flex;
+  flex-direction: column;
+  height: clamp(8.5rem, 32.5vw, 8.9375rem);
+  min-width: 0;
+  border-radius: 1.25rem;
+  border: 1px solid #eee;
+  background: var(--color-surface);
+  padding: clamp(1rem, 5vw, 1.375rem);
+  padding-bottom: 1.25rem;
+  text-align: left;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.action-card:active {
+  transform: scale(0.99);
+}
+
+.action-card-shell {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  height: clamp(8.5rem, 32.5vw, 8.9375rem);
+  border-radius: 1.25rem;
+  border: 1px solid #eee;
+  background: var(--color-surface);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Primary CTA buttons */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  height: clamp(3.25rem, 14vw, 3.875rem);
+  border-radius: 1.5625rem;
+  font-size: clamp(1.125rem, 5vw, 1.375rem);
+  font-weight: 500;
+  line-height: normal;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Zone row action pills */
+.btn-zone-action {
+  display: flex;
+  height: 2.0625rem;
+  min-width: clamp(4.5rem, 23vw, 6.4375rem);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.875rem;
+  padding-inline: 0.75rem;
+  font-size: clamp(0.8125rem, 3.2vw, 0.875rem);
+  font-weight: 500;
+}
+
+/* Fluid typography for narrow screens (320–448px) */
+.text-greeting {
+  font-size: clamp(1.625rem, 8.2vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.text-page-title {
+  font-size: clamp(1.5rem, 7.3vw, 2rem);
+  line-height: 1.2;
+}
+
+.text-page-heading {
+  font-size: clamp(1.125rem, 5vw, 1.375rem);
+  line-height: 1.3;
+}
+
+.text-card-title {
+  font-size: clamp(1rem, 4.1vw, 1.125rem);
+  line-height: 1.22;
+}
+
+.text-card-subtitle {
+  font-size: clamp(0.8125rem, 3.2vw, 0.875rem);
+  line-height: 1.21;
+}
+
+.text-toolbar {
+  font-size: clamp(1rem, 4.5vw, 1.375rem);
+}
+
+.text-stat-value {
+  font-size: clamp(2rem, 12vw, 3.25rem);
+}
+
+.text-modal-title {
+  font-size: clamp(1.5rem, 7vw, 2rem);
+}
+
+.text-form-label {
+  font-size: clamp(1.125rem, 5vw, 1.375rem);
+}
+
+.text-form-field {
+  font-size: clamp(1rem, 4.2vw, 1.25rem);
+}
+
+.login-oauth-label {
+  font-size: clamp(1rem, 4.09vw, 1.125rem);
+}
+
+/*
+ * Login screen — Figma 6:4976 (440×956)
+ * brand y199 | sheet y588 h368 | pt32 px42 pb64 | gaps 32/12/32
+ */
+.login-screen {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  min-height: 100%;
+  flex: 1;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  background-color: #ffffff;
+}
+
+.login-screen__bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  max-width: 28rem;
+  margin-inline: auto;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.login-screen__bg-img {
+  position: absolute;
+  width: 155.45%;
+  max-width: none;
+  height: 107.32%;
+  left: -27.73%;
+  top: -7.32%;
+}
+
+.login-screen__top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  padding-top: calc(clamp(4.5rem, 20.82dvh, 12.4375rem) + var(--safe-top));
+  padding-inline: max(clamp(1.5rem, 9.55vw, 2.625rem), var(--safe-left))
+    max(clamp(1.5rem, 9.55vw, 2.625rem), var(--safe-right));
+}
+
+.login-screen__brand {
+  margin: 0;
+  font-size: clamp(2.5rem, 18.64vw, 5.125rem);
+  font-weight: 800;
+  line-height: 1.22;
+  color: #ffffff;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.login-screen__spacer {
+  flex: 1 1 auto;
+  min-height: 0.5rem;
+}
+
+.login-screen__sheet {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  width: 100%;
+  margin-top: auto;
+}
+
+.login-screen__sheet-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: clamp(1.5rem, 7.95vw, 2.1875rem) clamp(1.5rem, 7.95vw, 2.1875rem) 0 0;
+  background: var(--color-surface);
+}
+
+.login-screen__sheet-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(1.5rem, 3.35dvh, 2rem);
+  padding-right: max(clamp(1.5rem, 9.55vw, 2.625rem), var(--safe-right));
+  padding-bottom: max(clamp(2rem, 6.69dvh, 4rem), calc(1rem + var(--safe-bottom)));
+  padding-left: max(clamp(1.5rem, 9.55vw, 2.625rem), var(--safe-left));
+}
+
+.login-screen__welcome {
+  margin: 0 0 2rem;
+  text-align: center;
+  font-size: clamp(1.25rem, 5.91vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.23;
+  color: var(--color-accent-dark);
+}
+
+.login-screen__error {
+  margin: -1rem 0 1rem;
+  text-align: center;
+  font-size: clamp(0.8125rem, 3.64vw, 0.875rem);
+  line-height: 1.25rem;
+  color: var(--color-danger);
+}
+
+.login-screen__oauth {
+  flex-shrink: 0;
+  margin-bottom: 2rem;
+}
+
+.login-screen__legal {
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-height: 700px) {
+  .login-screen__top {
+    padding-top: calc(clamp(2.5rem, 14dvh, 8rem) + var(--safe-top));
+  }
+
+  .login-screen__brand {
+    font-size: clamp(2.25rem, 16vw, 4rem);
+  }
+
+  .login-screen__welcome {
+    margin-bottom: 1.5rem;
+  }
+
+  .login-screen__oauth {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .login-screen__brand {
+    font-size: clamp(2.25rem, 17vw, 3.5rem);
+  }
+}
+
+/* OAuth callback / legal back-link reuse horizontal login padding */
+.px-login {
+  padding-left: max(clamp(1.5rem, 9.55vw, 2.625rem), var(--safe-left));
+  padding-right: max(clamp(1.5rem, 9.55vw, 2.625rem), var(--safe-right));
+}
+
+.pt-login {
+  padding-top: calc(clamp(2rem, 11.82dvh, 7.0625rem) + var(--safe-top));
+}
+
+.pb-login {
+  padding-bottom: max(clamp(2rem, 6.69dvh, 4rem), calc(1rem + var(--safe-bottom)));
+}
+
+/* Prevent layout jitter on small / short screens */
+@media (max-width: 360px) {
+  .px-page {
+    padding-left: max(1rem, var(--safe-left));
+    padding-right: max(1rem, var(--safe-right));
+  }
+}
+
+@media (max-height: 700px) {
+  .mt-section-xl {
+    margin-top: clamp(1.75rem, 12vw, 3rem);
+  }
+
+  .action-card {
+    height: clamp(7.5rem, 28vw, 8.5rem);
+  }
+
+  .action-card-shell {
+    height: clamp(7.5rem, 28vw, 8.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

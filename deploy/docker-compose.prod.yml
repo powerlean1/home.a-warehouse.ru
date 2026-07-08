@@ -1,0 +1,71 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: askald-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: askald
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: askald
+    volumes:
+      - askald_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U askald -d askald']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - askald
+
+  minio:
+    image: minio/minio:latest
+    container_name: askald-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - askald_minio_data:/data
+    networks:
+      - askald
+
+  minio-init:
+    image: minio/mc:latest
+    container_name: askald-minio-init
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      until mc alias set local http://minio:9000 $$MINIO_ROOT_USER $$MINIO_ROOT_PASSWORD; do sleep 1; done;
+      mc mb -p local/askald-photos || true;
+      exit 0;
+      "
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    networks:
+      - askald
+
+  api:
+    image: askald-api:latest
+    container_name: askald-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    env_file:
+      - .env
+    ports:
+      - '127.0.0.1:3000:3000'
+    networks:
+      - askald
+
+networks:
+  askald:
+
+volumes:
+  askald_pg_data:
+  askald_minio_data:

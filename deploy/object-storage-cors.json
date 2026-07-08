@@ -1,0 +1,8 @@
+[
+  {
+    "AllowedOrigins": ["https://home.a-warehouse.ru"],
+    "AllowedMethods": ["GET", "HEAD"],
+    "AllowedHeaders": ["*"],
+    "MaxAgeSeconds": 3600
+  }
+]

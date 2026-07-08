@@ -1,0 +1,1 @@
+export { WarehouseDetailPage } from './WarehouseDetailPage'

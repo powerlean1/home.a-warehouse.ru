@@ -1,0 +1,1 @@
+export { ShelfEditModularWindow } from './ShelfEditModularWindow'
